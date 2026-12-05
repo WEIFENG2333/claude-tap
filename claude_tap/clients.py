@@ -226,6 +226,12 @@ def _claude_env(proxy_url: str) -> dict[str, str]:
 
 
 def _claude_configured(env: Mapping[str, str]) -> str | None:
+    config_dir = Path(env.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    # Only user-owned configuration may select an upstream for authenticated traffic.
+    settings = _read_json(config_dir / "settings.json") or {}
+    overrides = settings.get("env")
+    if isinstance(overrides, dict) and (url := _strip_url(overrides.get("ANTHROPIC_BASE_URL"))):
+        return url
     return _strip_url(env.get("ANTHROPIC_BASE_URL"))
 
 

@@ -266,6 +266,8 @@ async def run_client(
         # Some clients (codex) ignore env-based base-URL overrides and need
         # CLI-level redirect (e.g. ``-c openai_base_url=…``).
         redirect_args = client.cli_args_overrides(proxy_url, os.environ)
+        if client.name == "claude" and not any(a == "--settings" or a.startswith("--settings=") for a in cmd_args):
+            redirect_args = ["--settings", json.dumps({"env": redirect_env})]
         cmd_args = redirect_args + cmd_args
 
     for key in client.pre_launch_env_purge:
