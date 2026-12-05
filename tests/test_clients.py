@@ -325,13 +325,19 @@ def test_passthrough_protocol_accepts_any_path():
 # than silently overwriting it with a hard-coded default).
 
 
-def test_claude_configured_reads_anthropic_base_url():
+def test_claude_configured_reads_anthropic_base_url(fake_home):
     env = {"ANTHROPIC_BASE_URL": "https://my-relay.example.com"}
     assert clients.get("claude").read_configured_upstream(env) == "https://my-relay.example.com"
 
 
-def test_claude_configured_returns_none_when_unset():
+def test_claude_configured_returns_none_when_unset(fake_home):
     assert clients.get("claude").read_configured_upstream({}) is None
+
+
+def test_claude_settings_take_precedence_over_shell(tmp_path):
+    (tmp_path / "settings.json").write_text('{"env":{"ANTHROPIC_BASE_URL":"https://relay.example"}}')
+    env = {"CLAUDE_CONFIG_DIR": str(tmp_path), "ANTHROPIC_BASE_URL": "https://shell.example"}
+    assert clients.get("claude").read_configured_upstream(env) == "https://relay.example"
 
 
 def test_dsh_configured_reads_deepseek_base_url():
