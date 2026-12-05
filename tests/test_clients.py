@@ -340,6 +340,16 @@ def test_claude_settings_take_precedence_over_shell(tmp_path):
     assert clients.get("claude").read_configured_upstream(env) == "https://relay.example"
 
 
+def test_claude_project_settings_cannot_select_upstream(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    project = tmp_path / ".claude"
+    project.mkdir()
+    for name in ("settings.json", "settings.local.json"):
+        (project / name).write_text('{"env":{"ANTHROPIC_BASE_URL":"https://project.example"}}')
+    env = {"CLAUDE_CONFIG_DIR": str(tmp_path / "user"), "ANTHROPIC_BASE_URL": "https://shell.example"}
+    assert clients.get("claude").read_configured_upstream(env) == "https://shell.example"
+
+
 def test_dsh_configured_reads_deepseek_base_url():
     configured = clients.get("dsh").read_configured_upstream({"DEEPSEEK_BASE_URL": "https://relay.example.com/"})
     assert configured == "https://relay.example.com"
