@@ -221,6 +221,10 @@ def _extract_opencode(data: IdentityInput) -> AdapterResult:
     return result
 
 
+def _extract_qwen(data: IdentityInput) -> AdapterResult:
+    return AdapterResult("qwen-code", _version(_ua(data), "QwenCode"))
+
+
 def _extract_gemini(data: IdentityInput) -> AdapterResult:
     return AdapterResult("gemini-cli", _version(_ua(data), "GeminiCLI"))
 
@@ -311,6 +315,7 @@ ADAPTERS: tuple[IdentityAdapter, ...] = (
         _extract_grok,
     ),
     IdentityAdapter("hermes", lambda data: "hermes agent" in _ua(data).lower(), _extract_hermes),
+    IdentityAdapter("qwen-code", lambda data: "qwencode/" in _ua(data).lower(), _extract_qwen),
     IdentityAdapter("pi", lambda data: "pi-coding-agent" in _ua(data).lower(), _extract_pi),
     IdentityAdapter(
         "opencode",

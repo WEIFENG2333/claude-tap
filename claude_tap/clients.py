@@ -1606,6 +1606,17 @@ HERMES = Client(
 )
 
 
+QWEN = Client(
+    name="qwen",
+    cmd="qwen",
+    label="Qwen Code",
+    install_url="https://github.com/QwenLM/qwen-code",
+    protocols=(OPENAI, ANTHROPIC, GEMINI, PASSTHROUGH),
+    env_redirect_reliable=False,
+    yolo_args=("--yolo",),
+)
+
+
 MIMO = Client(
     name="mimo",
     cmd="mimo",
@@ -1654,6 +1665,7 @@ _REGISTRY: dict[str, Client] = {
         DEVIN,
         HERMES,
         MIMO,
+        QWEN,
         OPENCLAW,
     )
 }

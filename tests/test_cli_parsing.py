@@ -306,6 +306,7 @@ def test_resolve_clients_with_incomplete_redirects_force_forward_mode(fake_home:
         "omp",
         "kimi",
         "kimi-code",
+        "qwen",
         "mimo",
         "iflow",
         "hermes",

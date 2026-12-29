@@ -5,7 +5,7 @@
 追踪 AI 编程 CLI 实际发给模型 API 的内容。
 
 `claude-tap` 会把 Claude Code、Codex CLI、DeepSeek Harness、Gemini CLI、Grok Build、
-Antigravity CLI、Kimi Code、MiMo Code、OpenClaw、opencode、Pi、Oh My Pi 等工具
+Antigravity CLI、Kimi Code、MiMo Code、Qwen Code、OpenClaw、opencode、Pi、Oh My Pi 等工具
 放到本地代理后面运行，记录请求、流式响应、工具列表、token 用量和 system prompt，
 并生成一个可以直接打开的 HTML trace。
 
@@ -174,6 +174,7 @@ claude-tap export ./.traces/2026-05-06/trace_120137.jsonl --format prompt-md -o 
 | Grok Build | `claude-tap grok` | reverse | prompt-export verified |
 | Antigravity CLI | `claude-tap agy` | forward | prompt-export verified |
 | Kimi Code | `claude-tap kimi-code` | forward | prompt-export verified |
+| Qwen Code | `claude-tap qwen` | forward | prompt-export verified |
 | MiMo Code | `claude-tap mimo` | forward | prompt-export verified |
 | OpenClaw | `claude-tap openclaw` | reverse | prompt-export verified |
 | opencode | `claude-tap opencode` | forward | verified |

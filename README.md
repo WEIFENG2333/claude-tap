@@ -7,7 +7,7 @@
 Trace what AI coding CLIs actually send to their model APIs.
 
 `claude-tap` runs tools like Claude Code, Codex CLI, DeepSeek Harness, Gemini CLI, Grok Build,
-Antigravity CLI, Kimi Code, MiMo Code, OpenClaw, opencode, Pi, and Oh My Pi
+Antigravity CLI, Kimi Code, MiMo Code, Qwen Code, OpenClaw, opencode, Pi, and Oh My Pi
 through a local proxy. It records requests, streaming responses, tools, token
 usage, and system prompts, then renders the run as a self-contained HTML trace.
 
@@ -195,6 +195,7 @@ CLIs; it does not install those CLIs for you.
 | Grok Build | `claude-tap grok` | reverse | prompt-export verified |
 | Antigravity CLI | `claude-tap agy` | forward | prompt-export verified |
 | Kimi Code | `claude-tap kimi-code` | forward | prompt-export verified |
+| Qwen Code | `claude-tap qwen` | forward | prompt-export verified |
 | MiMo Code | `claude-tap mimo` | forward | prompt-export verified |
 | OpenClaw | `claude-tap openclaw` | reverse | prompt-export verified |
 | opencode | `claude-tap opencode` | forward | verified |
