@@ -27,6 +27,7 @@ import pytest
 from aiohttp import web
 
 from claude_tap.certs import CertificateAuthority, ensure_ca
+from claude_tap.clients import QWEN
 from claude_tap.forward_proxy import ForwardProxyServer
 from claude_tap.pipeline import ProxyContext
 from claude_tap.protocols import ANTHROPIC, ANTIGRAVITY, CODEX_APP, OPENAI
@@ -393,7 +394,8 @@ async def test_forward_proxy_capture_only_wraps_cloudcode_stream(trace_dir: Path
     assert record["response"]["body"] == data
 
 
-async def test_forward_proxy_capture_only_streams_chat_completions(trace_dir: Path):
+@pytest.mark.parametrize("protocols", [(OPENAI,), QWEN.protocols], ids=["openai", "qwen"])
+async def test_forward_proxy_capture_only_streams_chat_completions(trace_dir: Path, protocols):
     cert_path, key_path = ensure_ca()
     ca = CertificateAuthority(cert_path, key_path)
 
@@ -405,7 +407,7 @@ async def test_forward_proxy_capture_only_streams_chat_completions(trace_dir: Pa
     jsonl_path = trace_dir / "trace.jsonl"
     bus.subscribe(JsonlSink(jsonl_path))
     ctx = ProxyContext(
-        protocols=(OPENAI,),
+        protocols=protocols,
         target="https://api.openai.com",
         bus=bus,
         session=FailingSession(),  # type: ignore[arg-type]

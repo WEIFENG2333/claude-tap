@@ -185,3 +185,10 @@ def test_context_from_record_backfills_old_trace():
         }
     )
     assert context["session_id"] == "old-trace-session"
+
+
+def test_qwen_code_user_agent():
+    context = extract_trace_context({"User-Agent": "QwenCode/0.34.0 (linux; x64)"}, {}, "/v1/chat/completions")
+    assert context["client"] == "qwen-code"
+    assert context["client_version"] == "0.34.0"
+    assert context["protocol"] == "openai"

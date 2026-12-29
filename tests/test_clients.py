@@ -75,6 +75,7 @@ def test_registry_lists_known_clients():
         "opencode",
         "pi",
         "qoder",
+        "qwen",
     ]
 
 
@@ -261,7 +262,7 @@ def test_single_protocol_clients():
 
 
 def test_multi_backend_clients_advertise_three_protocols():
-    for name in ("dsh", "opencode", "pi", "omp", "kimi", "kimi-code", "mimo", "iflow", "hermes", "openclaw"):
+    for name in ("dsh", "opencode", "pi", "omp", "kimi", "kimi-code", "qwen", "mimo", "iflow", "hermes", "openclaw"):
         names = sorted(p.name for p in clients.get(name).protocols)
         assert {"anthropic", "openai", "gemini"}.issubset(set(names)), name
 
@@ -281,6 +282,7 @@ def test_yolo_args_match_each_cli_published_flag():
         "kimi": ("--yolo",),
         "kimi-code": ("--yolo",),
         "mimo": ("--never-ask",),
+        "qwen": ("--yolo",),
         "iflow": ("--yolo",),
         "cursor": ("--yolo",),
         "qoder": ("--yolo",),
@@ -909,7 +911,7 @@ def test_proprietary_client_auth_detect_messages_are_actionable():
 
 
 def test_is_multi_backend_for_multi_protocol_clients():
-    for name in ("dsh", "opencode", "pi", "omp", "kimi", "kimi-code", "mimo", "iflow", "hermes", "openclaw"):
+    for name in ("dsh", "opencode", "pi", "omp", "kimi", "kimi-code", "qwen", "mimo", "iflow", "hermes", "openclaw"):
         assert clients.is_multi_backend(clients.get(name)), name
 
 
@@ -926,5 +928,18 @@ def test_env_redirect_reliable_matches_client_capability():
     forward mode."""
     for name in ("claude", "codex", "gemini", "cursor", "qoder", "openclaw"):
         assert clients.get(name).env_redirect_reliable, name
-    for name in ("agy", "dsh", "opencode", "pi", "omp", "kimi", "kimi-code", "mimo", "iflow", "hermes", "devin"):
+    for name in (
+        "agy",
+        "dsh",
+        "opencode",
+        "pi",
+        "omp",
+        "kimi",
+        "kimi-code",
+        "qwen",
+        "mimo",
+        "iflow",
+        "hermes",
+        "devin",
+    ):
         assert not clients.get(name).env_redirect_reliable, name
